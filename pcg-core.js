@@ -1,12 +1,12 @@
 // ==PCG Core Library==
 // @name         PokeCatch 共享核心库 (PCG_CORE)
-// @version      1.1.0
+// @version      1.3.0
 // @description  为 PokeCatch 系列油猴插件提供统一的存档监听、确定性哈希、切页监听、顶栏按钮管理与面板拖拽能力。
 // ==/UserScript==
 
 (function (W) {
   'use strict';
-  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.1.0') return;
+  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.3.0') return;
 
   var doc = W.document || document;
   var SAVE_KEY = 'gachamon-save-v1';
@@ -328,15 +328,30 @@
     '::-webkit-scrollbar-track{background:rgba(255,255,255,.03)!important}'
   ].join('');
 
+  var topZ = 2147482600;
+  function bringToFront(el) {
+    if (!el || !el.style) return;
+    if (topZ >= 2147483500) topZ = 2147482600;
+    el.style.zIndex = String(++topZ);
+  }
+  function registerPanel(el) {
+    if (!el || el._pcgZBound) return;
+    el._pcgZBound = 1;
+    bringToFront(el);
+    try {
+      el.addEventListener('pointerdown', function () { bringToFront(el); }, true);
+    } catch (e) {}
+  }
+
   W.PCG_CORE = {
-    VERSION: '1.1.0',
+    VERSION: '1.3.0',
     hash: hash,
     seedOf: seedOf,
     fixedRoll: fixedRoll,
     save: { get: getSave, poll: pollSave, onChange: onSaveChange },
     screen: { current: currentScreenId, onChange: onScreenChange },
     fab: { register: registerFab, sync: syncFabs },
-    ui: { clampPos: clampPos, bindDrag: bindDrag },
+    ui: { clampPos: clampPos, bindDrag: bindDrag, bringToFront: bringToFront, registerPanel: registerPanel },
     plugin: { register: registerPlugin, get: getPlugin, list: function () { return Object.keys(plugins); } },
     theme: { name: 'gengar-purple', css: THEME_CSS }
   };
