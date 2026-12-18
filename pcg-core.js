@@ -1,12 +1,12 @@
 // ==PCG Core Library==
 // @name         PokeCatch 共享核心库 (PCG_CORE)
-// @version      1.3.0
+// @version      1.4.0
 // @description  为 PokeCatch 系列油猴插件提供统一的存档监听、确定性哈希、切页监听、顶栏按钮管理与面板拖拽能力。
 // ==/UserScript==
 
 (function (W) {
   'use strict';
-  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.3.0') return;
+  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.4.0') return;
 
   var doc = W.document || document;
   var SAVE_KEY = 'gachamon-save-v1';
@@ -157,11 +157,11 @@
   var FAB_ORD = ['pcg-fab-raid', 'pcg-fab-nursery', 'pcg-fab-under', 'pcg-fab-wild', 'pcg-fab-casino', 'pcg-mega-fab'];
   var FAB_CSS = [
     '.pcg-fab{height:38px;padding:0 12px 0 8px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;',
-    'border:1px solid rgba(167,139,250,.55);color:#f1ecff;background:linear-gradient(180deg,#332752,#1e1733);',
-    'box-shadow:0 4px 14px rgba(56,18,108,.4),inset 0 1px 0 rgba(255,255,255,.13);',
+    'border:1px solid rgba(148,163,184,.35);color:#e6edf3;background:linear-gradient(180deg,#222834,#161a22);',
+    'box-shadow:0 4px 14px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);',
     'font:700 12px/1 system-ui,"Segoe UI",sans-serif;cursor:pointer;transition:all .15s}',
-    '.pcg-fab:hover{background:linear-gradient(180deg,#513a80,#2e2049);border-color:rgba(206,178,255,.9);transform:translateY(-1px)}',
-    '.pcg-fab.on{background:linear-gradient(180deg,#5f4196,#3a2762);border-color:rgba(255,138,77,.85);color:#ffe6d6}',
+    '.pcg-fab:hover{background:linear-gradient(180deg,#293242,#1b212c);border-color:rgba(56,189,248,.75);color:#7dd3fc;transform:translateY(-1px)}',
+    '.pcg-fab.on{background:linear-gradient(180deg,#332a1a,#1f1a12);border-color:rgba(245,185,66,.85);color:#fde68a;box-shadow:0 0 0 2px rgba(245,185,66,.18),0 4px 14px rgba(0,0,0,.45)}',
     '@media (max-width:700px){.pcg-fab{height:34px;padding:0 8px;font-size:11px}}'
   ].join('');
 
@@ -278,53 +278,53 @@
   }
 
   /* ==========================================================================
-   * 7. 统一主题样式：方案 B 幽影耿鬼紫 (Shadow Gengar Purple)
+   * 7. 统一主题样式：方案一 岩板石炭 + 琥珀 / 天蓝 (Slate Charcoal + Amber & Sky)
    * ======================================================================== */
   var THEME_CSS = [
-    ':host{--pcg-bg:#171324;--pcg-bg-card:#211b33;--pcg-bg-hd:#2a2142;--pcg-border:rgba(167,139,250,.22);',
-    '--pcg-text:#f1ecff;--pcg-sub:#9f94b8;--pcg-accent:#ffd166;--pcg-brand:#a78bfa;',
-    '--pcg-ok:#5eead4;--pcg-warn:#fb923c;--pcg-bad:#fb7185}',
-    '.pnl,.pnl.light,#pcga-panel,.host,.pcgbt{background:linear-gradient(180deg,#1d172e,#171324 72%)!important;',
-    'color:#f1ecff!important;border:1px solid rgba(167,139,250,.28)!important;',
-    'box-shadow:0 16px 42px rgba(10,4,24,.65),inset 0 1px 0 rgba(255,255,255,.05)!important;border-radius:12px!important}',
+    ':host{--pcg-bg:#15181e;--pcg-bg-card:#1b2029;--pcg-bg-hd:#1e232c;--pcg-border:rgba(148,163,184,.20);',
+    '--pcg-text:#e6edf3;--pcg-sub:#8b96a8;--pcg-accent:#f5b942;--pcg-brand:#38bdf8;',
+    '--pcg-ok:#4ade80;--pcg-warn:#fb923c;--pcg-bad:#f87171}',
+    '.pnl,.pnl.light,#pcga-panel,.host,.pcgbt{background:linear-gradient(180deg,#1b2029,#13161c 72%)!important;',
+    'color:#e6edf3!important;border:1px solid rgba(148,163,184,.24)!important;',
+    'box-shadow:0 16px 42px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.04)!important;border-radius:12px!important}',
     '.pnl .hd,.pnl.light .hd,#pcga-panel .hd,.host .hd,.pcgbt .hd{',
-    'background:linear-gradient(90deg,rgba(167,139,250,.24),rgba(42,33,66,.92) 65%,#2a2142)!important;',
-    'border-bottom:1.5px solid rgba(167,139,250,.42)!important;box-shadow:none!important}',
-    '.pnl .hd b,.pnl.light .hd b,#pcga-panel .hd b,.host .hd b,.pcgbt .hd b{color:#f1ecff!important}',
-    '.pnl .hd small,.host .hd small,.pcgbt .hd .st{color:#9f94b8!important}',
-    '.pnl .hd .ico,.pnl .hd button,#pcga-panel .hd button,.host .hd button,.pcgbt .hd .mb{color:#c4b5fd!important}',
+    'background:linear-gradient(90deg,rgba(245,185,66,.15),rgba(30,35,44,.94) 65%,#1e232c)!important;',
+    'border-bottom:1.5px solid rgba(245,185,66,.45)!important;box-shadow:none!important}',
+    '.pnl .hd b,.pnl.light .hd b,#pcga-panel .hd b,.host .hd b,.pcgbt .hd b{color:#fde68a!important}',
+    '.pnl .hd small,.host .hd small,.pcgbt .hd .st{color:#8b96a8!important}',
+    '.pnl .hd .ico,.pnl .hd button,#pcga-panel .hd button,.host .hd button,.pcgbt .hd .mb{color:#7dd3fc!important}',
     '.pnl .hd .ico:hover,.pnl .hd button:hover,#pcga-panel .hd button:hover,.host .hd button:hover{',
-    'background:rgba(167,139,250,.22)!important;color:#ffd166!important}',
+    'background:rgba(56,189,248,.18)!important;color:#f5b942!important}',
     '.pnl .card,.pnl .sec,.pnl .run,#pcga-panel .sec,#pcga-panel .card,.host .adv,.host .ovc,.host .mcard{',
-    'background:#211b33!important;border:1px solid rgba(167,139,250,.22)!important}',
-    '.host .ovc.me,.host .mcard.me{border-color:rgba(255,209,102,.65)!important;background:rgba(167,139,250,.16)!important}',
+    'background:#1b2029!important;border:1px solid rgba(148,163,184,.18)!important}',
+    '.host .ovc.me,.host .mcard.me{border-color:rgba(245,185,66,.65)!important;background:rgba(245,185,66,.12)!important}',
     '.pnl .row,.pnl .line,.pnl .crow,.pnl .gmeta,.host .row,.host .wrow,.pcgbt .r{',
-    'color:#f1ecff!important;border-bottom-color:rgba(167,139,250,.14)!important}',
+    'color:#e6edf3!important;border-bottom-color:rgba(148,163,184,.14)!important}',
     '.pnl .row>span,.pnl .line span,.pnl .note,.pnl .hint,.pnl .sub,.pnl .ft,#pcga-panel small,#pcga-panel .muted,.host .note,.pcgbt .line i{',
-    'color:#9f94b8!important}',
-    '.pnl .cell{background:rgba(167,139,250,.08)!important;border:1px solid rgba(167,139,250,.20)!important}',
-    '.pnl .cell b,.pcgbt .now b,.pcgbt .pill b{color:#ffd166!important}',
-    '.pnl .gold,.pnl .cell b.gold,#pcga-panel .gold,.host .ovt b,.host .whd,.host .advh{color:#ffd166!important}',
-    '.pnl .tabs{background:rgba(167,139,250,.08)!important}',
-    '.pnl .tab{color:#9f94b8!important}',
-    '.pnl .tab.on{background:rgba(167,139,250,.26)!important;color:#f1ecff!important;border:1px solid rgba(167,139,250,.45)!important}',
-    '.pnl .chip,.pnl .badge,.pnl .tag{background:rgba(167,139,250,.12)!important;border:1px solid rgba(167,139,250,.28)!important;color:#e4dcff!important}',
-    '.pnl .chip.on,.pnl .tag.gold,.pnl .badge.gold{background:rgba(255,209,102,.16)!important;border-color:rgba(255,209,102,.48)!important;color:#ffd166!important}',
-    '.pnl .tag.ok,.pnl .chip.ok,.pnl .badge.ok{background:rgba(94,234,212,.15)!important;border-color:rgba(94,234,212,.38)!important;color:#5eead4!important}',
-    '.pnl .tag.warn,.pnl .chip.warn,.pnl .badge.warn{background:rgba(251,146,60,.16)!important;border-color:rgba(251,146,60,.40)!important;color:#fb923c!important}',
-    '.pnl .tag.bad,.pnl .chip.bad,.pnl .badge.bad{background:rgba(251,113,133,.16)!important;border-color:rgba(251,113,133,.40)!important;color:#fb7185!important}',
-    '.pnl .bar i{background:linear-gradient(90deg,#a78bfa,#ffd166)!important}',
-    '.pcgr-chip{background:linear-gradient(180deg,#2a2142,#171324)!important;border:1px solid rgba(167,139,250,.45)!important;color:#f1ecff!important}',
-    '.pcgr-chip.hot{border-color:#ffd166!important;color:#ffd166!important}',
-    '.pcgr-chip.live{border-color:#fb7185!important;color:#ffd0d8!important}',
-    '.pcgr-tip{background:rgba(23,19,36,.98)!important;border:1px solid rgba(167,139,250,.38)!important;color:#f1ecff!important}',
-    '.pcgr-tip b{color:#ffd166!important}',
-    '.pcgr-tip .row em{color:#5eead4!important}',
-    '.pcgr-tip .row em.off{color:#fb7185!important}',
-    '#pcga-btn{background:linear-gradient(180deg,#3b2d61,#211b33)!important;border:1px solid rgba(167,139,250,.55)!important;color:#f1ecff!important}',
-    '#pcga-btn.on{border-color:#5eead4!important;box-shadow:0 0 0 2px rgba(94,234,212,.25),0 4px 16px rgba(0,0,0,.5)!important}',
+    'color:#8b96a8!important}',
+    '.pnl .cell{background:rgba(148,163,184,.08)!important;border:1px solid rgba(148,163,184,.18)!important}',
+    '.pnl .cell b,.pcgbt .now b,.pcgbt .pill b{color:#f5b942!important}',
+    '.pnl .gold,.pnl .cell b.gold,#pcga-panel .gold,.host .ovt b,.host .whd,.host .advh{color:#f5b942!important}',
+    '.pnl .tabs{background:#101318!important}',
+    '.pnl .tab{color:#8b96a8!important}',
+    '.pnl .tab.on{background:#242c3a!important;color:#7dd3fc!important;border:1px solid rgba(56,189,248,.48)!important}',
+    '.pnl .chip,.pnl .badge,.pnl .tag{background:rgba(56,189,248,.10)!important;border:1px solid rgba(56,189,248,.26)!important;color:#e6edf3!important}',
+    '.pnl .chip.on,.pnl .tag.gold,.pnl .badge.gold{background:rgba(245,185,66,.16)!important;border-color:rgba(245,185,66,.50)!important;color:#f5b942!important}',
+    '.pnl .tag.ok,.pnl .chip.ok,.pnl .badge.ok{background:rgba(74,222,128,.14)!important;border-color:rgba(74,222,128,.38)!important;color:#4ade80!important}',
+    '.pnl .tag.warn,.pnl .chip.warn,.pnl .badge.warn{background:rgba(251,146,60,.15)!important;border-color:rgba(251,146,60,.40)!important;color:#fb923c!important}',
+    '.pnl .tag.bad,.pnl .chip.bad,.pnl .badge.bad{background:rgba(248,113,113,.15)!important;border-color:rgba(248,113,113,.40)!important;color:#f87171!important}',
+    '.pnl .bar i{background:linear-gradient(90deg,#38bdf8,#f5b942)!important}',
+    '.pcgr-chip{background:linear-gradient(180deg,#222731,#15181e)!important;border:1px solid rgba(56,189,248,.40)!important;color:#e6edf3!important}',
+    '.pcgr-chip.hot{border-color:#f5b942!important;color:#fde68a!important}',
+    '.pcgr-chip.live{border-color:#f87171!important;color:#fecaca!important}',
+    '.pcgr-tip{background:rgba(21,24,30,.98)!important;border:1px solid rgba(56,189,248,.35)!important;color:#e6edf3!important}',
+    '.pcgr-tip b{color:#fde68a!important}',
+    '.pcgr-tip .row em{color:#4ade80!important}',
+    '.pcgr-tip .row em.off{color:#f87171!important}',
+    '#pcga-btn{background:linear-gradient(180deg,#252c38,#161a22)!important;border:1px solid rgba(245,185,66,.55)!important;color:#fde68a!important}',
+    '#pcga-btn.on{border-color:#4ade80!important;box-shadow:0 0 0 2px rgba(74,222,128,.25),0 4px 16px rgba(0,0,0,.5)!important}',
     '::-webkit-scrollbar{width:7px;height:7px}',
-    '::-webkit-scrollbar-thumb{background:rgba(167,139,250,.38)!important;border-radius:8px}',
+    '::-webkit-scrollbar-thumb{background:rgba(148,163,184,.32)!important;border-radius:8px}',
     '::-webkit-scrollbar-track{background:rgba(255,255,255,.03)!important}'
   ].join('');
 
@@ -344,7 +344,7 @@
   }
 
   W.PCG_CORE = {
-    VERSION: '1.3.0',
+    VERSION: '1.4.0',
     hash: hash,
     seedOf: seedOf,
     fixedRoll: fixedRoll,
@@ -353,6 +353,6 @@
     fab: { register: registerFab, sync: syncFabs },
     ui: { clampPos: clampPos, bindDrag: bindDrag, bringToFront: bringToFront, registerPanel: registerPanel },
     plugin: { register: registerPlugin, get: getPlugin, list: function () { return Object.keys(plugins); } },
-    theme: { name: 'gengar-purple', css: THEME_CSS }
+    theme: { name: 'slate-amber-sky', css: THEME_CSS }
   };
 })(typeof unsafeWindow !== 'undefined' ? unsafeWindow : window);
