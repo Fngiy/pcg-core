@@ -1,12 +1,12 @@
 // ==PCG Core Library==
 // @name         PokeCatch 共享核心库 (PCG_CORE)
-// @version      1.4.0
+// @version      1.4.1
 // @description  为 PokeCatch 系列油猴插件提供统一的存档监听、确定性哈希、切页监听、顶栏按钮管理与面板拖拽能力。
 // ==/UserScript==
 
 (function (W) {
   'use strict';
-  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.4.0') return;
+  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.4.1') return;
 
   var doc = W.document || document;
   var SAVE_KEY = 'gachamon-save-v1';
@@ -49,6 +49,26 @@
     subs: []
   };
 
+  function decodeMzMons(save) {
+    if (!save || typeof save !== 'object') return save;
+    if (Array.isArray(save.mons) || !save.mz || !Array.isArray(save.mz.m)) return save;
+    var regs = Array.isArray(save.mz.r) ? save.mz.r : [];
+    save.mons = save.mz.m.map(function (row) {
+      if (!Array.isArray(row)) return row;
+      var extra = (row[7] && typeof row[7] === 'object') ? row[7] : null;
+      var mon = extra ? Object.assign({}, extra) : {};
+      mon.uid = row[0];
+      mon.id = row[1];
+      mon.level = row[2];
+      mon.xp = row[3];
+      mon.shiny = !!row[4];
+      if (row[5] != null && regs[row[5]] !== undefined && mon.reg === undefined) mon.reg = regs[row[5]];
+      if (row[6] != null && mon.caughtAt === undefined) mon.caughtAt = row[6];
+      return mon;
+    });
+    return save;
+  }
+
   function parseSaveRaw(raw) {
     if (!raw) return null;
     var t = String(raw).trim();
@@ -57,12 +77,12 @@
       if (typeof a === 'string') a = JSON.parse(a);
       if (a && typeof a === 'object') {
         a = a.state || a.data || a;
-        if (a && typeof a === 'object') return a;
+        if (a && typeof a === 'object') return decodeMzMons(a);
       }
     } catch (e) {}
     var end = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']'));
     if (end > 0 && end < t.length - 1) {
-      try { return JSON.parse(t.slice(0, end + 1)); } catch (e2) {}
+      try { return decodeMzMons(JSON.parse(t.slice(0, end + 1))); } catch (e2) {}
     }
     return null;
   }
@@ -344,7 +364,7 @@
   }
 
   W.PCG_CORE = {
-    VERSION: '1.4.0',
+    VERSION: '1.4.1',
     hash: hash,
     seedOf: seedOf,
     fixedRoll: fixedRoll,
