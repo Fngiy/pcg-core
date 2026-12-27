@@ -61,8 +61,8 @@
       mon.id = row[1];
       mon.level = row[2];
       mon.xp = row[3];
-      mon.shiny = !!row[4];
-      if (row[5] != null && regs[row[5]] !== undefined && mon.reg === undefined) mon.reg = regs[row[5]];
+      mon.shiny = !!(extra && extra.shiny);
+      if (row[4] != null && regs[row[4]] !== undefined && mon.reg === undefined) mon.reg = regs[row[4]];
       if (row[6] != null && mon.caughtAt === undefined) mon.caughtAt = row[6];
       return mon;
     });
