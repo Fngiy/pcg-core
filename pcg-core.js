@@ -1,12 +1,12 @@
 // ==PCG Core Library==
 // @name         PokeCatch 共享核心库 (PCG_CORE)
-// @version      1.4.1
+// @version      1.4.2
 // @description  为 PokeCatch 系列油猴插件提供统一的存档监听、确定性哈希、切页监听、顶栏按钮管理与面板拖拽能力。
 // ==/UserScript==
 
 (function (W) {
   'use strict';
-  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.4.1') return;
+  if (W.PCG_CORE && W.PCG_CORE.VERSION === '1.4.2') return;
 
   var doc = W.document || document;
   var SAVE_KEY = 'gachamon-save-v1';
@@ -364,7 +364,7 @@
   }
 
   W.PCG_CORE = {
-    VERSION: '1.4.1',
+    VERSION: '1.4.2',
     hash: hash,
     seedOf: seedOf,
     fixedRoll: fixedRoll,
